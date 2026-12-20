@@ -133,6 +133,7 @@ function initApp() {
 
   // Setup Event Listeners
   setupEventListeners();
+  setupMemberDrawer();
 }
 
 let listenersInitialized = false;
@@ -475,7 +476,29 @@ function calculateDutyForDate(targetDateStr, cfg) {
       members: cfg.groups[finalIdx].members
     };
   } else {
-    // Target date is before anchor date
+    // Target date is before anchor date: 若有設定 groups，2026/12/18 以前歷史紀錄改以 groupAnchorDate 與 groups 計算
+    if (useMemberQueue && Array.isArray(cfg.groups) && cfg.groups.length > 0) {
+      const legacyAnchorDate = new Date((cfg.groupAnchorDate || cfg.anchorDate) + 'T00:00:00');
+      const legacyGroupsCount = cfg.groups.length;
+      let legacyWorkdayCount = 0;
+
+      if (targetDate >= legacyAnchorDate) {
+        let curr = new Date(legacyAnchorDate);
+        while (curr <= targetDate) {
+          if (isWorkday(formatDateYYYYMMDD(curr), cfg)) {
+            legacyWorkdayCount++;
+          }
+          curr.setDate(curr.getDate() + 1);
+        }
+        const groupIdx = ((cfg.anchorGroupIndex || 0) + (legacyWorkdayCount - 1)) % legacyGroupsCount;
+        const finalIdx = (groupIdx + legacyGroupsCount) % legacyGroupsCount;
+        return {
+          isWorkday: true,
+          members: cfg.groups[finalIdx].members
+        };
+      }
+    }
+
     let curr = new Date(anchorDate);
     curr.setDate(curr.getDate() - 1);
     while (curr >= targetDate) {
@@ -575,4 +598,42 @@ function scheduleMidnightRefresh() {
     checkAndRefreshIfDateChanged();
     scheduleMidnightRefresh(); // 繼續排定下一天的午夜計時器
   }, delay);
+}
+
+/**
+ * 初始化並渲染右側滑入的輪值成員名單抽屜
+ */
+function setupMemberDrawer() {
+  const openBtn = document.getElementById('btn-open-members');
+  const closeBtn = document.getElementById('btn-close-members');
+  const backdrop = document.getElementById('member-drawer-backdrop');
+  const drawer = document.getElementById('member-drawer');
+  const listEl = document.getElementById('member-drawer-list');
+
+  if (!openBtn || !drawer || !listEl || !config) return;
+
+  const members = Array.isArray(config.members) && config.members.length > 0
+    ? config.members
+    : (config.groups || []).flatMap(g => g.members || []);
+
+  listEl.innerHTML = members.map(name => `<li>${name}</li>`).join('');
+
+  if (openBtn.dataset.bound === 'true') return;
+  openBtn.dataset.bound = 'true';
+
+  const openDrawer = () => {
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    backdrop.classList.remove('hidden');
+  };
+
+  const closeDrawer = () => {
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    backdrop.classList.add('hidden');
+  };
+
+  openBtn.addEventListener('click', openDrawer);
+  closeBtn?.addEventListener('click', closeDrawer);
+  backdrop?.addEventListener('click', closeDrawer);
 }

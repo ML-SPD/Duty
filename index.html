@@ -7,13 +7,14 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>每日值日生自動輪播系統</title>
-  <link rel="stylesheet" href="style.css?v=1.0.3">
+  <link rel="stylesheet" href="style.css?v=1.0.6">
 </head>
 <body>
   <div class="container">
     <header class="header">
       <h1>📅 每日值日生輪播系統</h1>
       <p class="subtitle">自動計算工作日值班人員，支援預覽當月與下個月名單</p>
+      <button id="btn-open-members" class="btn-secondary btn-members">👥 查看輪值成員名單</button>
     </header>
 
     <!-- Today's Duty Banner -->
@@ -97,6 +98,17 @@
     <footer class="footer"></footer>
   </div>
 
-  <script src="app.js?v=1.0.3"></script>
+  <!-- Member List Slide-over Drawer -->
+  <div id="member-drawer-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="member-drawer" class="member-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>👥 輪值成員名單</h2>
+      <button id="btn-close-members" class="btn-close-drawer" aria-label="關閉">&times;</button>
+    </div>
+    <p class="drawer-desc">依序每次取 2 人輪值，遇假日自動順延</p>
+    <ol id="member-drawer-list" class="member-drawer-list"></ol>
+  </aside>
+
+  <script src="app.js?v=1.0.5"></script>
 </body>
 </html>
