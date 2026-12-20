@@ -1,6 +1,26 @@
 {
   "anchorDate": "2026-09-01",
   "anchorGroupIndex": 0,
+  "anchorMemberIndex": 0,
+  "members": [
+    "廖O龍",
+    "李O蓉",
+    "潘O鑫",
+    "簡O泓",
+    "鍾O晨",
+    "陳O順",
+    "張O宇",
+    "林O惇",
+    "藍O廷",
+    "洪O阡",
+    "施O宏",
+    "林O名",
+    "閻O麟",
+    "高O源",
+    "鄭O興",
+    "趙O石",
+    "蘇O勝"
+  ],
   "holidays": [
     "2026-01-01",
     "2026-02-15",
@@ -22,39 +42,39 @@
   "groups": [
     {
       "id": 1,
-      "members": ["廖錦龍", "李麗蓉"]
+      "members": ["廖O龍", "李O蓉"]
     },
     {
       "id": 2,
-      "members": ["潘孟鑫", "簡孟泓"]
+      "members": ["潘O鑫", "簡O泓"]
     },
     {
       "id": 3,
-      "members": ["鍾坤晨", "陳志順"]
+      "members": ["鍾O晨", "陳O順"]
     },
     {
       "id": 4,
-      "members": ["張正宇", "林聖惇"]
+      "members": ["張O宇", "林O惇"]
     },
     {
       "id": 5,
-      "members": ["藍之廷", "洪螢阡"]
+      "members": ["藍O廷", "洪O阡"]
     },
     {
       "id": 6,
-      "members": ["施政宏", "黃凱謙"]
+      "members": ["施O宏", "黃O謙"]
     },
     {
       "id": 7,
-      "members": ["林彥名", "閻語麟"]
+      "members": ["林O名", "閻O麟"]
     },
     {
       "id": 8,
-      "members": ["高樹源", "鄭家興"]
+      "members": ["高O源", "鄭O興"]
     },
     {
       "id": 9,
-      "members": ["趙若石", "蘇綻勝"]
+      "members": ["趙O石", "蘇O勝"]
     }
   ]
 }

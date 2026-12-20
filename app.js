@@ -446,7 +446,8 @@ function calculateDutyForDate(targetDateStr, cfg) {
   }
 
   const anchorDate = new Date(cfg.anchorDate + 'T00:00:00');
-  const groupsCount = cfg.groups.length;
+  const useMemberQueue = Array.isArray(cfg.members) && cfg.members.length > 0;
+  const groupsCount = useMemberQueue ? cfg.members.length : cfg.groups.length;
 
   let workdayCount = 0;
 
@@ -458,6 +459,13 @@ function calculateDutyForDate(targetDateStr, cfg) {
         workdayCount++;
       }
       curr.setDate(curr.getDate() + 1);
+    }
+
+    if (useMemberQueue) {
+      return {
+        isWorkday: true,
+        members: getPairFromMembers(cfg.members, cfg.anchorMemberIndex || 0, workdayCount - 1)
+      };
     }
 
     const groupIdx = (cfg.anchorGroupIndex + (workdayCount - 1)) % groupsCount;
@@ -478,6 +486,13 @@ function calculateDutyForDate(targetDateStr, cfg) {
       curr.setDate(curr.getDate() - 1);
     }
 
+    if (useMemberQueue) {
+      return {
+        isWorkday: true,
+        members: getPairFromMembers(cfg.members, cfg.anchorMemberIndex || 0, -workdayCount)
+      };
+    }
+
     const groupIdx = (cfg.anchorGroupIndex - workdayCount) % groupsCount;
     const finalIdx = (groupIdx + groupsCount) % groupsCount;
     return {
@@ -485,6 +500,16 @@ function calculateDutyForDate(targetDateStr, cfg) {
       members: cfg.groups[finalIdx].members
     };
   }
+}
+
+/**
+ * 依線性人員名單與工作日偏移量，每次依序取 2 人進行配對（支援奇數人數輪值）
+ */
+function getPairFromMembers(members, anchorMemberIndex, dayOffset) {
+  const total = members.length;
+  const firstIdx = (((anchorMemberIndex + dayOffset * 2) % total) + total) % total;
+  const secondIdx = (firstIdx + 1) % total;
+  return [members[firstIdx], members[secondIdx]];
 }
 
 function formatDateYYYYMMDD(dateObj) {
